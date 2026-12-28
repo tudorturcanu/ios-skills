@@ -11,7 +11,7 @@ Separate text extraction, translation completeness, linguistic quality, and rend
 
 Determine source language, supported locales, target membership, String Catalog tables, legacy strings/stringsdict resources, localized assets, and app/extension bundles. Build with the relevant configuration when available to refresh extraction; inspect the resulting diff before accepting removed or stale keys. SwiftUI string literals in localizable APIs are not automatically hardcoded defects. Trace dynamic String values and verbatim APIs to determine whether localization is actually bypassed.
 
-If the installed Xcode exposes String Catalog tools to coding agents, use them for supported catalog edits within scope and inspect the semantic diff. Xcode 27.3 beta 2 documents a catalog key-order fix for command-line sync and external MCP tools when run on macOS 27.3 beta 2. Key-order churn by itself does not establish a change in extraction or translation state. [Xcode release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)
+Xcode 27.3 adds String Catalog manipulation tools for coding agents and a built-in localization skill. If the installed Xcode exposes String Catalog tools to coding agents, use them for supported catalog edits within scope and inspect the semantic diff. Xcode 27.3 also documents a `xcstringstool sync` key-order fix (including for external String Catalog MCP tools), noting macOS 27.3 Beta 2 as the requirement. Key-order churn by itself does not establish a change in extraction or translation state. [Xcode 27.3 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)
 
 ## Inspect content
 

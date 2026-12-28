@@ -1,6 +1,6 @@
 # iOS Engineering Skills
 
-Ten focused agent skills for diagnosing, fixing, and verifying iOS behavior. Each skill is independently installable and includes workflow-specific evidence requirements. They support SwiftUI and UIKit where applicable without requiring another skill collection.
+Twelve focused iOS engineering agent skills for diagnosing, fixing, and verifying iOS behavior (paired with [app-store-audit](app-store-audit.md) for 13 skills total). Each skill is independently installable and includes workflow-specific evidence requirements. They support SwiftUI and UIKit where applicable without requiring another skill collection.
 
 ## Install
 
@@ -35,8 +35,10 @@ Add `--global` only if you want installation across projects; no npm package pub
 | [ios-localization-audit](../ios-localization-audit/SKILL.md) | Audit or fix iOS localization extraction, String Catalog coverage, pluralization, formatting, RTL behavior, and text expansion |
 | [ios-crash-triage](../ios-crash-triage/SKILL.md) | Triage iOS crash reports and termination logs against matching source and symbols |
 | [ios-launch-profiler](../ios-launch-profiler/SKILL.md) | Measure and diagnose iOS application startup using launch traces, metrics, and matching source, then verify targeted improvements |
+| [ios-memory-growth](../ios-memory-growth/SKILL.md) | Investigate rising memory use across repeated interactions, retained models or controllers, growing caches, and before-and-after measurements |
 | [ios-offline-sync-review](../ios-offline-sync-review/SKILL.md) | Review or fix iOS offline caching and synchronization correctness across queued writes, retries, conflicts, process death, and account changes |
 | [ios-permission-flow-tester](../ios-permission-flow-tester/SKILL.md) | Review or fix iOS permission lifecycles and recovery for camera, microphone, photos, location, notifications, and other protected resources |
+| [iphone-duo-design](../iphone-duo-design/SKILL.md) | Adapt, audit, and build SwiftUI and UIKit apps for iPhone Duo across outer/inner displays, poses, reserved regions, and vertical bars |
 | [widget-data-consistency](../widget-data-consistency/SKILL.md) | Diagnose and fix stale or inconsistent WidgetKit content across shared storage, timelines, reload requests, configuration, and account changes |
 
 ## Usage
@@ -57,17 +59,19 @@ This checks packaging, metadata, local reference links, and unresolved scaffoldi
 
 ## Diagnostic tools
 
-Five skills bundle Python 3 helpers with no third-party Python dependencies. The catalog, AASA, crash, and launch helpers inspect supplied files; the migration probe creates disposable stores and build outputs:
+Seven of these engineering skills bundle Python 3 helpers with no third-party Python dependencies (plus `app-store-audit/scripts/inventory_archive.py` separately, and Bash helpers in `ios-accessibility-audit` and `iphone-duo-design`). The catalog, AASA, crash, launch, generation-count, and `.xcproj` helpers inspect supplied files; the migration probe creates disposable stores and build outputs:
 
 - `ios-localization-audit`: inventory requested locales and nested translation states; inspect selected flat format strings for declared argument-type changes.
 - `ios-deeplink-doctor`: compare a local AASA file against signed application identity and domain entitlements.
 - `ios-crash-triage`: extract structural evidence from single- or two-document JSON crash reports.
 - `ios-launch-profiler`: compare supplied measurements only within matching conditions, preserving separate first-frame and readiness intervals.
+- `ios-memory-growth`: classify settled surviving instance counts per cycle into steady growth, uneven growth, plateau, or irregular patterns.
+- `iphone-duo-design`: audit iPhone Duo readiness across Swift/UIKit/SwiftUI sources and `.pbxproj`/`.xcproj` files (Bash plus Python 3 for JSON `.xcproj` files).
 - `swiftdata-migration-checker`: execute a synthetic on-disk migration probe with separate processes and a silent-data-loss negative control (macOS/Xcode required).
 
 Each skill documents its command, supported inputs, exit codes, and limitations. Helpers produce evidence for an investigation; they do not certify an app or replace device verification.
 
-The [competitive review](../research/competitive-review.md) records what we learned from leading skills, pinned source revisions, and the remaining evaluation gates. The Python test suite currently covers 90 cases, including tool behavior, subprocess handling, and retained-evidence integrity; agent-level superiority has not been established.
+The [competitive review](../research/competitive-review.md) records what we learned from leading skills, pinned source revisions, and the remaining evaluation gates. The Python test suite currently covers 108 cases in `tests/` (plus 9 cases in `app-store-audit/tests/`), including tool behavior, subprocess handling, and retained-evidence integrity; agent-level superiority has not been established.
 
 The first [independent localization comparison](../evals/localization-01/RESULTS.md) was a tie: original, revised, and SwiftUI Pro each met all nine criteria on one synthetic case. Broader behavioral validation remains necessary.
 
@@ -85,4 +89,6 @@ The [posting recovery probe](../evals/offline-recovery-01/RESULTS.md) executes t
 
 The [photo permission investigation](../evals/photo-permissions-01/RESULTS.md) combines app source review with a synthetic simulator app. Picker presentation and add-only separation passed, while full-library simulator-grant controls remained unresolved across three attempts. The skill now distinguishes operation scopes and verifies framework status instead of trusting a successful privacy command.
 
-The [StoreKit lifecycle investigation](../evals/storekit-lifecycle-01/RESULTS.md) observed local purchase, refund, and consumable completion transitions and detected a faulty grow-only entitlement reducer. Twelve of thirteen probe checks were true, but verification-error injection failed and the test runner timed out. A subsequent fresh-purchase investigation stalled without a completed result. The skill now requires observed transition preconditions and distinguishes successful error injection calls from actual failure/recovery evidence. All ten attempts are retained; this is not a passing StoreKit suite or a comparative agent result.
+The [StoreKit lifecycle investigation](../evals/storekit-lifecycle-01/RESULTS.md) observed local purchase, refund, and consumable completion transitions and detected a faulty grow-only entitlement reducer across 13 retained attempts. The latest iOS 27.2 runs passed 22 of 22 checks (attempt 12) and 20 of 22 checks (attempt 13), showing run-to-run variance. Verification-error injection never produced unverified results on any path (cached, history, updates stream, or app-facing purchase), so unverified handling is tested on synthetic inputs only. This is not a comparative agent result or a production billing test.
+
+Every skill has also been compared with a no-skill baseline on a held-out defect and clean-control fixture ([held-out results](../evals/heldout/RESULTS.md)): pooled 146/153 with the skill versus 146/153 without, so no measured advantage on source-review tasks.

@@ -294,16 +294,20 @@ Rules:
 
 **Testing**
 - Xcode 27.1 is the minimum released baseline. [Xcode 27.2](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes)
-  is the current stable release as of 2026-11-20 and supports StandBy in Device Hub (189236369).
-  Set poses in Device Hub. [Xcode 27.3 beta 2](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)
-  documents a Duo preview rendering fix (185995983) and hinge angle control via `XCUIHinge` in UI automation (187479559).
-  Check the installed SDK before using beta automation and use Device Hub poses on 27.1 and 27.2.
+  added StandBy support in Device Hub (189236369). [Xcode 27.3](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)
+  (released 2026-12-14; checked 2026-12-28) is the current stable release and includes a Duo preview rendering fix (185995983),
+  an iPhone Duo category in the Previews device picker (192300926), `RenderPreview` MCP variant selection including
+  Inner Display Partially Open (191843675), hinge angle control via `XCUIHinge` in `XCUIAutomation` (187479559),
+  a StandBy blank-rendering fix (192294186), and Device Hub drag-and-drop and option-drag two-finger gestures
+  (179246120, 169537162). Check the installed SDK before using `XCUIHinge`, and use Device Hub poses on 27.1 and 27.2.
 - In 27.2, captures can stay black for several minutes after boot (187146039). Check the active display and retry
   after startup. Modifier keys can stop after a display switch; click the visible screen to restore them (189465196).
-- Device Hub cannot expose Duo screen content to VoiceOver or Accessibility Inspector in 27.2 (187148389).
-  Verify accessibility directly on hardware; a Device Hub check alone is insufficient.
-- Mac Catalyst compilation can fail for iOS 27.1-specific APIs in 27.2 (185924957). Isolate affected code with
-  `#if !targetEnvironment(macCatalyst)` and keep a Catalyst fallback; runtime availability checks alone won't fix it.
+  Neither issue is listed as resolved in the 27.3 release notes.
+- Device Hub cannot expose Duo screen content to VoiceOver or Accessibility Inspector in 27.2 (187148389), and the
+  27.3 release notes do not list a fix. Verify accessibility directly on hardware; a Device Hub check alone is insufficient.
+- Mac Catalyst compilation can fail for iOS 27.1-specific APIs in 27.2 (185924957), and the 27.3 release notes do not
+  list a fix. Isolate affected code with `#if !targetEnvironment(macCatalyst)` and keep a Catalyst fallback; runtime
+  availability checks alone won't fix it.
 - Xcode 27.2 supports JSON `.xcproj` project configuration. Check the project’s actual format in the File inspector ([format documentation](https://developer.apple.com/documentation/xcode/updating-your-xcode-project-configuration-file-format)).
   The audit reads `.pbxproj` and `.xcproj` full-screen settings; JSON projects also contribute scene-generation
   evidence. Python 3 is required only for `.xcproj`. It handles Xcode-emitted comments and trailing commas;

@@ -21,7 +21,7 @@ Separate pre-main/image loading, application initialization, scene setup, first 
 
 Distinguish CPU work from waiting, lock contention, and I/O. Check dependencies before moving work into tasks: UI isolation, order, error recovery, cancellation, and data readiness must remain correct. Avoid merely moving a blocking operation to the moment of the user's first tap. Defer genuinely optional work and retain visible loading states when necessary.
 
-When analyzing a saved trace, record the Xcode/Instruments version and confirm the trace contains the target process, time range, and measurements before judging an empty result. Xcode 27.3 beta adds richer `xctrace` exports and hang triage. Check the installed tool’s help for those commands. Use the selected interval in Instruments when the installed CLI lacks those exports. [Xcode release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)
+When analyzing a saved trace, record the Xcode/Instruments version and confirm the trace contains the target process, time range, and measurements before judging an empty result. Xcode 27.3 adds richer `xctrace` exports (`xctrace show` for call trees, summaries, lists, and object graphs) and hang triage (`xctrace triage`). Check the installed tool’s help for those commands. Use the selected interval in Instruments when the installed CLI lacks those exports. [Xcode 27.3 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes)
 
 ## Validate changes
 
