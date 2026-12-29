@@ -7,6 +7,18 @@ description: Audit an iOS or iPadOS app for App Store submission or a review rej
 
 Produce a dated, evidence-based submission audit. Retrieve requirements from Apple during each audit; this skill is a workflow and source map, not a frozen copy of Apple's rules. Do not promise approval or claim comprehensive verification when evidence is missing.
 
+## Start with the compiled build
+
+When a `.app`, `.ipa` or archive exists, run this first (macOS with Xcode; path relative to this skill's folder). For an `.xcarchive`, pass the `.app` under `Products/Applications`.
+
+```sh
+python3 scripts/binary_audit.py path/to/App.app
+```
+
+It checks the app and every embedded framework and extension for required reason APIs missing from that bundle's privacy manifest, unapproved reason codes, missing or empty usage strings, launch screen, scene life cycle, icon and framework `Info.plist` keys. `error` lines are defects in this build. Resolve each `check` line from source or disassembly before reporting it.
+
+The script is a floor, not the audit. Report its errors, then keep looking on your own at what it cannot judge: what each extension and background mode is for, whether usage strings say something true and specific, entitlements against features, legacy keys that a newer API ignores, and anything odd in any `Info.plist`. Then continue with the audit below.
+
 ## Establish scope
 
 Match the depth to the request. For a full submission audit, cover the applicable areas below. For a specific rejection, start with the exact rejection text, cited guideline, affected version/build, and reviewer reproduction steps; investigate those concerns and their dependencies. For a follow-up verification, recheck the changed findings and affected flows against the new evidence. Expand to a full audit only when requested or when findings demonstrate a broader dependency; state the scope actually reviewed.

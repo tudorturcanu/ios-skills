@@ -1,0 +1,172 @@
+{
+ "crash-01.ips": {
+  "version": "1.4",
+  "file": "ExportViewController.swift",
+  "line": 45
+ },
+ "crash-02.ips": {
+  "version": "1.4",
+  "file": "Models.swift",
+  "line": 18
+ },
+ "crash-03.ips": {
+  "version": "1.5",
+  "file": "TransactionsViewController.swift",
+  "line": 54
+ },
+ "crash-04.ips": {
+  "version": "1.4",
+  "file": "ReportBuilder.swift",
+  "line": 27
+ },
+ "crash-05.ips": {
+  "version": "1.5",
+  "file": "RatesService.swift",
+  "line": 37
+ },
+ "crash-06.ips": {
+  "version": "1.4",
+  "file": "Currency.swift",
+  "line": 52
+ },
+ "crash-07.ips": {
+  "version": "1.5",
+  "file": "ReceiptExporter.swift",
+  "line": 30
+ },
+ "crash-08.ips": {
+  "version": "1.5",
+  "file": "Currency.swift",
+  "line": 60
+ },
+ "crash-09.ips": {
+  "version": "1.5",
+  "file": "CategoryTree.swift",
+  "line": 22
+ },
+ "crash-10.ips": {
+  "version": "1.5",
+  "file": "Currency.swift",
+  "line": 60
+ },
+ "crash-11.ips": {
+  "version": "1.5",
+  "file": "ReportBuilder.swift",
+  "line": 63
+ },
+ "crash-12.ips": {
+  "version": "1.5",
+  "file": "CategoryTree.swift",
+  "line": 22
+ },
+ "crash-13.ips": {
+  "version": "1.4",
+  "file": "RatesService.swift",
+  "line": 33
+ },
+ "crash-14.ips": {
+  "version": "1.4",
+  "file": "SyncService.swift",
+  "line": 56
+ },
+ "crash-15.ips": {
+  "version": "1.5",
+  "file": "Money.swift",
+  "line": 44
+ },
+ "crash-16.ips": {
+  "version": "1.4",
+  "file": "Money.swift",
+  "line": 38
+ },
+ "crash-17.ips": {
+  "version": "1.5",
+  "file": "RatesService.swift",
+  "line": 37
+ },
+ "crash-18.ips": {
+  "version": "1.4",
+  "file": "ReceiptExporter.swift",
+  "line": 24
+ },
+ "crash-19.ips": {
+  "version": "1.5",
+  "file": "Money.swift",
+  "line": 44
+ },
+ "crash-20.ips": {
+  "version": "1.5",
+  "file": "Models.swift",
+  "line": 18
+ },
+ "crash-21.ips": {
+  "version": "1.5",
+  "file": "SyncService.swift",
+  "line": 68
+ },
+ "crash-22.ips": {
+  "version": "1.4",
+  "file": "ReportBuilder.swift",
+  "line": 27
+ },
+ "crash-23.ips": {
+  "version": "1.4",
+  "file": "ReportBuilder.swift",
+  "line": 51
+ },
+ "crash-24.ips": {
+  "version": "1.5",
+  "file": "TransactionsViewController.swift",
+  "line": 54
+ },
+ "crash-25.ips": {
+  "version": "1.4",
+  "file": "ExportViewController.swift",
+  "line": 45
+ },
+ "crash-26.ips": {
+  "version": "1.4",
+  "file": "ReportBuilder.swift",
+  "line": 51
+ },
+ "crash-27.ips": {
+  "version": "1.4",
+  "file": "Money.swift",
+  "line": 38
+ },
+ "crash-28.ips": {
+  "version": "1.4",
+  "file": "ReceiptExporter.swift",
+  "line": 24
+ },
+ "crash-29.ips": {
+  "version": "1.4",
+  "file": "SyncService.swift",
+  "line": 56
+ },
+ "crash-30.ips": {
+  "version": "1.4",
+  "file": "Money.swift",
+  "line": 38
+ },
+ "crash-31.ips": {
+  "version": "1.4",
+  "file": "ReportBuilder.swift",
+  "line": 27
+ },
+ "crash-32.ips": {
+  "version": "1.5",
+  "file": "Models.swift",
+  "line": 18
+ },
+ "crash-33.ips": {
+  "version": "1.4",
+  "file": "CategoryTree.swift",
+  "line": 13
+ },
+ "crash-34.ips": {
+  "version": "1.5",
+  "file": "TransactionsViewController.swift",
+  "line": 54
+ }
+}

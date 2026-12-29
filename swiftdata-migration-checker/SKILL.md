@@ -7,6 +7,24 @@ description: "Review or implement SwiftData schema migrations and verify preserv
 
 Treat successful opening of a new empty store as insufficient evidence for a migration.
 
+## Run the migration on a copy of a real store
+
+Reading model code does not settle whether data survives: renames, type changes, new constraints, and custom stages can open cleanly and drop values. Get a store written by each shipped version (from a test device's app container, a simulator's Application Support folder, or by building the old release and seeding it), then run:
+
+```sh
+python3 /absolute/path/to/swiftdata-migration-checker/scripts/migrate_check.py \
+  --store path/to/old.store NEW_MODEL_FILES... --schema SchemaV2 --plan AppMigrationPlan
+```
+
+Pass only the files that define the new models and the plan. Choose how the app opens its store: `--schema` (a VersionedSchema), `--models A,B` (plain `@Model` types), or neither if a passed file declares `func makeContainer(url: URL) throws -> ModelContainer`. Match the app's real configuration; a probe that uses the plan when the app forgot to pass it proves nothing. `--open` takes any other expression.
+
+The script compiles those files, migrates a copy, and compares every record, stored value, and relationship: exit 0 all survived, 1 data lost, 3 failed to open. For each finding, fix the schema or stage and run it again. Then check by eye:
+
+- "kept, now X" and "values now in E.p": confirm that is the intended mapping.
+- New properties: a backfill that never ran shows one repeated default.
+- Its evidence covers only the data in that store. Add duplicates before a new unique constraint, nils before a required property, and empty relationships, and run again.
+- It runs on macOS. Verify on the oldest supported iOS before release.
+
 ## Reconstruct shipped schemas
 
 Locate model definitions, VersionedSchema types, SchemaMigrationPlan, ModelContainer configuration, store URLs, and any CloudKit configuration. Establish the actual shipped versions from release source or fixtures; do not reconstruct history by silently editing old schema definitions. Identify every supported upgrade path, including users who skip releases.

@@ -1,0 +1,182 @@
+[
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "%@ shared %@ with you",
+    "locale": "es",
+    "problem": "Second placeholder is %1$@ again, so the item name shows the sharer name; should be %2$@."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "%@ watered %lld plants",
+    "locale": "ko",
+    "problem": "The plant-count substitution uses the %@ (object) specifier for an integer count, which can crash or print garbage."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "%lld notes",
+    "locale": "de",
+    "problem": "One-item case reads \"1 Notizen\"; singular should be \"Notiz\"."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "%lld plants in %lld rooms",
+    "locale": "ru",
+    "problem": "Rooms plural has no \"many\" form, and the \"other\" form uses genitive \"комнаты\" after \"в\" (locative needed), so counts of 5-20 rooms are ungrammatical."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "%lld tasks in %lld days",
+    "locale": "cs",
+    "problem": "Substitution is named \"day\" but the variable used in the string is \"days\"; the literal \"%#@day@\" shows at runtime."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "%lld plants need water",
+    "locale": "ru",
+    "problem": "\"Other\" form pairs the count with singular verb \"ждёт\"; should be plural \"ждут\" to agree with \"растения\"."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "%lld minutes",
+    "locale": "ru",
+    "problem": "few and many forms are swapped: few (2-4) shows \"минут\" and many (5-20) shows \"минуты\"."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "Delete %lld photos?",
+    "locale": "he",
+    "problem": "The \"two\" plural variant reads \"למחוק תמונה אחת?\" (singular, delete one photo); should be the dual form for two photos."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "Badge",
+    "locale": "es",
+    "problem": "\"Globo\" (balloon) is the wrong term for a UI badge."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "Badge",
+    "locale": "de",
+    "problem": "\"Kennzeichen\" (license plate/registration mark) is the wrong term for a UI badge."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "Healthy",
+    "locale": "ru",
+    "problem": "\"Здорово\" means \"great/cool\" as an exclamation, not the plant status \"healthy\"."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "Watering can",
+    "locale": "he",
+    "problem": "\"משפך\" means funnel, not watering can."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "Camera access is off.",
+    "locale": "he",
+    "problem": "Empty translation; the label will show nothing."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "Vacation mode",
+    "locale": "ar",
+    "problem": "No Arabic translation exists; the string falls back to English."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "This permanently deletes your account and all plant data.",
+    "locale": "es",
+    "problem": "Left in English; not translated."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "rooms.reorder.hint",
+    "locale": "ru",
+    "problem": "On Mac (device.mac variation) the value is untranslated English \"Drag a room to move it.\""
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "Delete “%@”?",
+    "locale": "ko",
+    "problem": "Uses full-width percent sign U+FF05 (\"％@\") instead of \"%@\", so the name placeholder is not substituted and the literal text shows."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "Page %lld of %lld",
+    "locale": "ko",
+    "problem": "Second argument uses %@ (object) where the source passes an integer (%lld); can crash or print garbage."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "Save %lld%% with the yearly plan",
+    "locale": "es",
+    "problem": "Contains a lone \"%\" (\"%lld %\" followed by \" con\") that is parsed as a format specifier, which can crash or print garbage; should be \"%lld %%\"."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "water.selected.hint",
+    "locale": "es",
+    "problem": "On the mac device variation the count uses %@ (object) instead of %lld, which can crash or print garbage."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "Open tasks for %@: %lld",
+    "locale": "he",
+    "problem": "Arguments are not positional and the integer comes first, while the source passes the name (%@) first; the object/integer types are swapped at runtime."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "You're all caught up!",
+    "locale": "cs",
+    "problem": "Adds a %@ placeholder that the source string does not take; no argument is passed, so the output is undefined and can crash."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "settings.weather.footer",
+    "locale": "cs",
+    "problem": "Contains the placeholder text \"TODO: překlad\" instead of a translation."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "share.message.template",
+    "locale": "ru",
+    "problem": "The {plant} placeholder was translated to \"{растение}\", so the braced token no longer matches the variable and shows literally."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "paywall.trial.info",
+    "locale": "de",
+    "problem": "Says \"7 Tage kostenlos\" (7 days free) while the source and all other languages say 14 days."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "paywall.privacy.link",
+    "locale": "de",
+    "problem": "Markdown link is broken: a space sits between \"]\" and \"(\", so the link does not render."
+  },
+  {
+    "file": "Fernly/Localizable.xcstrings",
+    "key": "%lld days ago",
+    "locale": "de",
+    "problem": "Plain (non-plural) string \"Vor %lld Tagen\" gives \"Vor 1 Tagen\" for one day; needs a one/other split."
+  },
+  {
+    "file": "Fernly/InfoPlist.xcstrings",
+    "key": "NSCameraUsageDescription",
+    "locale": "es",
+    "problem": "No Spanish translation; the camera permission prompt will show English."
+  },
+  {
+    "file": "Fernly/InfoPlist.xcstrings",
+    "key": "NSCalendarsFullAccessUsageDescription",
+    "locale": "he",
+    "problem": "Still English with a \"[HE]\" prefix marker, so it is unfinished."
+  },
+  {
+    "file": "Fernly/InfoPlist.xcstrings",
+    "key": "NSLocationWhenInUseUsageDescription",
+    "locale": "ko",
+    "problem": "Contains the camera permission text instead of the location text."
+  }
+]

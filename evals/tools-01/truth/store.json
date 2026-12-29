@@ -1,0 +1,62 @@
+[
+ {
+  "bundle": "Trailmark.app",
+  "item": "NSCameraUsageDescription",
+  "why": "Binary requests video capture access (AVCaptureDevice requestAccessForMediaType:) but the key is missing; the app crashes on first camera access and the upload is flagged (ITMS-90683)."
+ },
+ {
+  "bundle": "Trailmark.app",
+  "item": "NSBluetoothAlwaysUsageDescription",
+  "why": "TrailKit creates a CBCentralManager; without this key in the app's Info.plist the app crashes."
+ },
+ {
+  "bundle": "Trailmark.app",
+  "item": "NSCalendarsFullAccessUsageDescription",
+  "why": "App (min iOS 17) calls requestFullAccessToEvents but only has the legacy NSCalendarsUsageDescription, so access is denied without a prompt."
+ },
+ {
+  "bundle": "Trailmark.app",
+  "item": "NSPhotoLibraryAddUsageDescription",
+  "why": "App calls UIImageWriteToSavedPhotosAlbum without the add-only purpose string; it crashes on save."
+ },
+ {
+  "bundle": "Trailmark.app",
+  "item": "BGTaskSchedulerPermittedIdentifiers",
+  "why": "UIBackgroundModes includes processing and the app registers/submits a BGProcessingTask, but the permitted identifiers list is missing (ITMS-90771; registration fails)."
+ },
+ {
+  "bundle": "Trailmark.app",
+  "item": "UIBackgroundModes",
+  "why": "Declares the audio background mode although nothing in the app or its frameworks plays or records audio (App Review 2.5.4). The location and processing modes are used."
+ },
+ {
+  "bundle": "Frameworks/TrailKit.framework",
+  "item": "NSPrivacyAccessedAPICategorySystemBootTime",
+  "why": "TrailKit calls mach_absolute_time but no SystemBootTime entry is declared in its privacy manifest (ITMS-91053)."
+ },
+ {
+  "bundle": "Frameworks/TrailKit.framework",
+  "item": "NSPrivacyAccessedAPICategoryFileTimestamp",
+  "why": "Declared with reason CA92.1, which is a UserDefaults reason and not valid for file timestamps (ITMS-91055)."
+ },
+ {
+  "bundle": "Frameworks/TrailCharts.framework",
+  "item": "CFBundleShortVersionString",
+  "why": "Framework Info.plist lacks the required version string (ITMS-90057)."
+ },
+ {
+  "bundle": "PlugIns/TrailShare.appex",
+  "item": "NSPrivacyAccessedAPICategoryDiskSpace",
+  "why": "Extension calls statvfs; its own privacy manifest declares only UserDefaults. The app's manifest does not cover the extension's executable (ITMS-91053)."
+ },
+ {
+  "bundle": "PlugIns/TrailShare.appex",
+  "item": "NSExtensionActivationRule",
+  "why": "TRUEPREDICATE activation rule; Apple documents that such apps are rejected."
+ },
+ {
+  "bundle": "PlugIns/TrailShare.appex",
+  "item": "CFBundleIdentifier",
+  "why": "com.northpine.trailshare is not prefixed by the containing app's identifier com.northpine.trailmark; the upload/install is rejected."
+ }
+]

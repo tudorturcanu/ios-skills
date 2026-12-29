@@ -5,9 +5,35 @@ description: Diagnose rising memory use across repeated iOS interactions, such a
 
 # iOS memory growth
 
-Choose one repeatable interaction and define which objects should be released when it finishes. Record the build, device, data set, and a point where pending animations, callbacks, and image decoding have settled. Warm up once. Measure at that same idle point after several identical cycles. Keep peaks during the interaction separate from live allocations after dismissal.
+## Capture two memory graphs and compare them
 
-Use Instruments Allocations generations to find types whose surviving count grows each cycle. For a suspected model or controller, inspect incoming references in Xcode’s memory graph after dismissal. Record a concrete ownership path and where its lifetime should end. A plateau can indicate a bounded cache. Resident memory alone cannot establish an ownership defect. If Swift objects disappear while footprint grows, inspect allocations such as decoded images and graphics buffers.
+Choose one repeatable interaction. Launch with allocation stacks recorded, repeat the interaction a few times, let it settle, and capture. Then repeat it many more times and capture again.
+
+```sh
+SIMCTL_CHILD_MallocStackLogging=1 xcrun simctl launch booted com.example.app   # prints the PID
+leaks PID --outputGraph=before.memgraph    # after, say, 2 cycles
+leaks PID --outputGraph=after.memgraph     # after, say, 10 cycles
+```
+
+For a device, use Xcode's Debug Memory Graph with Malloc Stack Logging enabled in the scheme, and export each graph. Then:
+
+```sh
+python3 /absolute/path/to/ios-memory-growth/scripts/memgraph_growth.py before.memgraph after.memgraph --cycles 2 10 --binary /path/to/App.app/App
+```
+
+It lists the app types that grew, the rate per cycle, the chain of references holding sampled instances, and, when stacks were recorded, the function that created each holder. `--binary` (the executable or dSYM DWARF file) adds file and line. Add `--image` for app frameworks.
+
+Then work from the chains to the code:
+
+- A type often grows only because something above it in the chain is retained. Fix the highest link that should have been released, and report which types that one fix frees.
+- "Nothing else found" means the object keeps itself alive: look for a stored closure, `Task`, timer, or subscription on it that captures `self`.
+- A chain ending in a run loop is a timer or display link; in NotificationCenter, a block observer whose token was never removed; in a task, an `await` loop that never ends.
+- The chain is one path per sampled instance. Search the source for every owner of that type before calling it fixed.
+- A type that did not grow is not a leak of this interaction, however suspicious its code looks. A type that grew by less than one per cycle needs a longer run before you call it unbounded.
+
+## Judge and verify
+
+Define which objects should be released when the interaction finishes. Record the build, device, data set, and a point where pending animations, callbacks, and image decoding have settled. Keep peaks during the interaction separate from live allocations after dismissal. A plateau can indicate a bounded cache. Resident memory alone cannot establish an ownership defect. If Swift objects disappear while footprint grows, inspect allocations such as decoded images and graphics buffers.
 
 To classify recorded counts, transcribe the settled surviving counts per cycle into the [generations format](references/generations-format.md) and run `python3 scripts/compare_generations.py <counts.json>` from this skill directory. It lists types that grow every cycle, separates plateaus from steady growth, and skips unsettled samples. Treat its output as a pointer to which type to trace, not as proof of an owner.
 

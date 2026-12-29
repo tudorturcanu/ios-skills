@@ -1,0 +1,62 @@
+[
+  {
+    "bundle": "Voltway.app",
+    "item": "NSCalendarsFullAccessUsageDescription",
+    "why": "The app calls EKEventStore requestFullAccessToEvents on iOS 17 and later but has only the legacy NSCalendarsUsageDescription (needed for 16.4), so full access is never granted on current iOS."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "BGTaskSchedulerPermittedIdentifiers",
+    "why": "The app registers and submits app.voltway.driver.tariffsync but the list contains app.voltway.driver.tariff-sync, so registration and submission of that task fail."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "NSBonjourServices",
+    "why": "NWBrowser browses _voltway-chg._tcp but only _voltwaycharger._tcp is declared, so local network discovery is refused."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "LSApplicationQueriesSchemes",
+    "why": "canOpenURL is called for twint:// but twint is not listed, so it returns false even when TWINT is installed. (shortcuts:// is only opened, not queried, and needs no entry.)"
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "NSSupportsLiveActivities",
+    "why": "The app calls Activity.request and the widget extension has an ActivityConfiguration, but the key is missing, so Live Activities cannot be started."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "CFBundleURLTypes",
+    "why": "CFBundleURLSchemes contains voltway_return; an underscore is not a legal URL scheme character, so upload validation rejects it (ITMS-90158)."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "NSAppTransportSecurity",
+    "why": "The app loads http://status.voltway.example.com, but the insecure-load exception for voltway.example.com lacks NSIncludesSubdomains, so ATS blocks the request."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "UIBackgroundModes",
+    "why": "The app sets CLLocationManager.allowsBackgroundLocationUpdates = true but UIBackgroundModes has no location value, which terminates the app."
+  },
+  {
+    "bundle": "Frameworks/ChargeKit.framework",
+    "item": "NSPrivacyAccessedAPICategorySystemBootTime",
+    "why": "ChargeKit calls mach_absolute_time but its privacy manifest declares only UserDefaults (ITMS-91053)."
+  },
+  {
+    "bundle": "Frameworks/TileCache.framework",
+    "item": "NSPrivacyAccessedAPICategoryDiskSpace",
+    "why": "TileCache declares the disk space category with reason CA92.1, which is a UserDefaults reason and not valid for disk space, so the upload is rejected for an invalid API reason."
+  },
+  {
+    "bundle": "PlugIns/VoltwayNotify.appex",
+    "item": "NSExtensionPrincipalClass",
+    "why": "The value is NotificationService but the Swift class is VoltwayNotify.NotificationService (no @objc name), so the extension cannot load its class. (The content extension's unprefixed value is correct because its class is @objc(NotificationViewController).)"
+  },
+  {
+    "bundle": "PlugIns/VoltwayPreview.appex",
+    "item": "UNNotificationExtensionCategory",
+    "why": "The notification content extension has no UNNotificationExtensionCategory in NSExtensionAttributes; the key is required and without it the custom UI is never shown."
+  }
+]

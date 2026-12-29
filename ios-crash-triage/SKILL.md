@@ -5,7 +5,24 @@ description: "Diagnose iOS runtime crashes and unexpected process terminations f
 
 # iOS crash triage
 
-Start with the process that actually exited. An extension and its host have separate lifetimes and binaries. Record the build, OS, exception, termination namespace and reason, and relevant thread from the supplied evidence. When working from a snippet, give any conclusion it supports and identify the smallest missing section that would change the diagnosis.
+## Run the triage script first
+
+```sh
+python3 /absolute/path/to/ios-crash-triage/scripts/crash_triage.py REPORTS... --symbols DIR --source VERSION=DIR
+```
+
+`REPORTS` are `.ips` or `.crash` files or folders of them. `--symbols` is any folder holding the dSYMs or `.xcarchive`s (repeatable; Spotlight is searched for the rest). `--source` is optional and prints the failing line; give one per shipped version, such as `--source 1.4=/path/to/v1.4`.
+
+It matches each image to its dSYM by UUID, resolves app frames with inline functions, steps return addresses back to the call, reads the Last Exception Backtrace for uncaught exceptions, recovers the Swift trap kind that optimised builds drop from the report, and groups reports with the same failure path.
+
+Read its output as evidence, not as the diagnosis:
+
+- A missing-dSYM line names the UUID to fetch. Do not guess line numbers for those frames.
+- The site is where the process stopped. The defect can be in a caller that passed the bad value, or in an earlier owner of a released object. Read the source along the printed app frames.
+- Merge groups that share one defect (one helper, several callers; the same bug at shifted lines in two versions). Split a group when the same line fails for different reasons.
+- Without the script (no Xcode), apply the manual steps below.
+
+Start with the process that actually exited. An extension and its host have separate lifetimes and binaries. When working from a snippet, give any conclusion it supports and identify the smallest missing section that would change the diagnosis.
 
 ## Choose the evidence that explains the exit
 

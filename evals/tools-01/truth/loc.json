@@ -1,0 +1,206 @@
+[
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%lld days ago",
+  "locale": "de",
+  "why": "Plural source flattened in German: shows 'Vor 1 Tagen'."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%lld rooms",
+  "locale": "ru",
+  "why": "Missing 'many' category: 5 or more falls back to 'other' ('5 комнаты')."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%lld plants need water",
+  "locale": "ru",
+  "why": "Russian 'one' also covers 21, 31...; hard-coded 'one plant' shows the wrong number."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%lld reminders",
+  "locale": "ar",
+  "why": "Missing Arabic 'two' category: 2 falls back to the 'other' form."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%lld tasks completed",
+  "locale": "ar",
+  "why": "'few' (3-10, 103-110...) drops the number."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%lld plants",
+  "locale": "cs",
+  "why": "Czech 'few' uses the genitive plural; should be 'rostliny'."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "Delete %lld photos?",
+  "locale": "he",
+  "why": "Hebrew 'two' form says one photo, so deleting 2 is described as 1."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%lld minutes",
+  "locale": "ru",
+  "why": "'few' and 'many' forms are swapped (2 минут, 5 минуты)."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%lld notes",
+  "locale": "de",
+  "why": "Singular form uses the plural noun."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "Page %lld of %lld",
+  "locale": "ko",
+  "why": "Integer argument formatted with %@: crash."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "Open tasks for %@: %lld",
+  "locale": "he",
+  "why": "Arguments reordered without positional specifiers: integer read as object, crash."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%@ shared %@ with you",
+  "locale": "es",
+  "why": "First argument used twice; the plant name is never shown."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "Delete “%@”?",
+  "locale": "ko",
+  "why": "Full-width percent sign: the placeholder shows literally and the name is missing."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "Save %lld%% with the yearly plan",
+  "locale": "es",
+  "why": "Unescaped percent: '% c' is parsed as a %c conversion, garbling the text."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "You're all caught up!",
+  "locale": "cs",
+  "why": "Translation adds a %@ that has no argument: garbage or crash."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "share.message.template",
+  "locale": "ru",
+  "why": "Runtime token {plant} was translated, so it is never replaced."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "paywall.privacy.link",
+  "locale": "de",
+  "why": "Space breaks the Markdown link; raw brackets and URL are shown."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "This permanently deletes your account and all plant data.",
+  "locale": "es",
+  "why": "Left in English."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "Vacation mode",
+  "locale": "ar",
+  "why": "No Arabic localization; English is shown."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "Camera access is off.",
+  "locale": "he",
+  "why": "Empty translation: nothing is shown."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "settings.weather.footer",
+  "locale": "cs",
+  "why": "Placeholder text shipped."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "paywall.trial.info",
+  "locale": "de",
+  "why": "Says 7 days; the source says 14."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "paywall.footer.terms",
+  "locale": "en",
+  "why": "Identifier key without an English value: English users see 'paywall.footer.terms'."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%lld photos and %lld notes",
+  "locale": "es",
+  "why": "The notes substitution uses argNum 1, so it shows the photo count."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%lld plants in %lld rooms",
+  "locale": "ru",
+  "why": "rooms substitution lacks 'many': 5 or more shows 'в 5 комнаты'."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%lld tasks in %lld days",
+  "locale": "cs",
+  "why": "String references substitution 'day' but only 'days' is defined."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "%@ watered %lld plants",
+  "locale": "ko",
+  "why": "Substitution declares '@' for an integer argument: crash."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "rooms.reorder.hint",
+  "locale": "ru",
+  "why": "Mac device variant left in English."
+ },
+ {
+  "file": "Fernly/Localizable.xcstrings",
+  "key": "water.selected.hint",
+  "locale": "es",
+  "why": "Mac variant formats an integer with %@: crash."
+ },
+ {
+  "file": "Fernly/InfoPlist.xcstrings",
+  "key": "NSCameraUsageDescription",
+  "locale": "es",
+  "why": "No Spanish purpose string; English is shown."
+ },
+ {
+  "file": "Fernly/InfoPlist.xcstrings",
+  "key": "NSCalendarsFullAccessUsageDescription",
+  "locale": "he",
+  "why": "Pseudo-translation placeholder in English."
+ },
+ {
+  "file": "Fernly/InfoPlist.xcstrings",
+  "key": "NSLocationWhenInUseUsageDescription",
+  "locale": "ko",
+  "why": "Location prompt shows the camera purpose text."
+ },
+ {
+  "file": "FernlyWidget/Localizable.xcstrings",
+  "key": "%lld plants need water",
+  "locale": "ar",
+  "why": "Missing Arabic 'few' category (3-10) falls back to the singular-noun 'other' form."
+ },
+ {
+  "file": "FernlyWidget/Localizable.xcstrings",
+  "key": "%lld days",
+  "locale": "cs",
+  "why": "Czech plural flattened: '1 dní', '2 dní'."
+ }
+]

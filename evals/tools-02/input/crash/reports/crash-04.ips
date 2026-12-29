@@ -1,0 +1,1762 @@
+{"app_name":"Ledger","timestamp":"2026-12-29 20:21:31.00 +0100","app_version":"1.4","slice_uuid":"d1f7ecce-957e-3435-80ef-cd2961f833d6","build_version":"41","platform":7,"bundleID":"com.example.ledger","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"macOS 27.3 (26C62)","roots_installed":0,"name":"Ledger","incident_id":"9531985D-5D9D-49F8-9818-E811892F902B"}
+{
+  "uptime": 22000,
+  "procRole": "Foreground",
+  "version": 2,
+  "userID": 501,
+  "deployVersion": 210,
+  "modelCode": "Mac16,1",
+  "coalitionID": 4877,
+  "osVersion": {
+    "train": "macOS 27.3",
+    "build": "26C62",
+    "releaseType": "User"
+  },
+  "captureTime": "2026-12-29 20:21:31.5531 +0100",
+  "codeSigningMonitor": 2,
+  "incident": "9531985D-5D9D-49F8-9818-E811892F902B",
+  "pid": 76028,
+  "translated": false,
+  "cpuType": "ARM-64",
+  "procLaunch": "2026-12-29 20:21:30.5609 +0100",
+  "procStartAbsTime": 529758012073,
+  "procExitAbsTime": 529780688223,
+  "procName": "Ledger",
+  "procPath": "/Users/USER/Library/Developer/CoreSimulator/Devices/00000000-0000-0000-0000-000000000000/data/Containers/Bundle/Application/00000000-0000-0000-0000-000000000000/Ledger.app/Ledger",
+  "bundleInfo": {
+    "CFBundleShortVersionString": "1.4",
+    "CFBundleVersion": "41",
+    "CFBundleIdentifier": "com.example.ledger"
+  },
+  "storeInfo": {
+    "deviceIdentifierForVendor": "00000000-0000-0000-0000-000000000000",
+    "thirdParty": true
+  },
+  "parentProc": "launchd_sim",
+  "parentPid": 46766,
+  "coalitionName": "com.apple.CoreSimulator.SimDevice.00000000-0000-0000-0000-000000000000",
+  "crashReporterKey": "00000000-0000-0000-0000-000000000000",
+  "developerMode": 1,
+  "responsiblePid": 46767,
+  "responsibleProc": "SimulatorTrampoline",
+  "codeSigningID": "com.example.ledger",
+  "codeSigningTeamID": "",
+  "codeSigningFlags": 570425857,
+  "codeSigningValidationCategory": 10,
+  "codeSigningTrustLevel": 4294967295,
+  "codeSigningAuxiliaryInfo": 0,
+  "instructionByteStream": {
+    "beforePC": "9ldKqfhfSan6Z0ip/G9Hqf9DA5HAA1/WIAAg1CAAINTgAxiqMU0AlA==",
+    "atPC": "IAAg1CAAINQgACDUIAAg1OADFaorTQCU4AAA0ACsQfmJTACUIAAg1A=="
+  },
+  "bootSessionUUID": "00000000-0000-0000-0000-000000000000",
+  "sip": "enabled",
+  "exception": {
+    "codes": "0x0000000000000001, 0x0000000100c976b4",
+    "rawCodes": [
+      1,
+      4308170420
+    ],
+    "type": "EXC_BREAKPOINT",
+    "signal": "SIGTRAP"
+  },
+  "termination": {
+    "flags": 0,
+    "code": 5,
+    "namespace": "SIGNAL",
+    "indicator": "Trace/BPT trap: 5",
+    "byProc": "exc handler",
+    "byPid": 76028
+  },
+  "os_fault": {
+    "process": "Ledger"
+  },
+  "ktriageinfo": "VM - (arg = 0x3) mach_vm_allocate_kernel failed within call to vm_map_enter\n",
+  "extMods": {
+    "caller": {
+      "thread_create": 0,
+      "thread_set_state": 0,
+      "task_for_pid": 0
+    },
+    "system": {
+      "thread_create": 0,
+      "thread_set_state": 0,
+      "task_for_pid": 9
+    },
+    "targeted": {
+      "thread_create": 0,
+      "thread_set_state": 0,
+      "task_for_pid": 0
+    },
+    "warnings": 0
+  },
+  "faultingThread": 0,
+  "threads": [
+    {
+      "triggered": true,
+      "id": 1262690,
+      "threadState": {
+        "x": [
+          {
+            "value": 4331044872
+          },
+          {
+            "value": 8589934595
+          },
+          {
+            "value": 3
+          },
+          {
+            "value": 8589934595
+          },
+          {
+            "value": 18446726482597246976
+          },
+          {
+            "value": 850
+          },
+          {
+            "value": 6755399445285704
+          },
+          {
+            "value": 6755399445287762
+          },
+          {
+            "value": 18446744065119617024
+          },
+          {
+            "value": 6
+          },
+          {
+            "value": 9223372049739677695
+          },
+          {
+            "value": 5769085611292004016
+          },
+          {
+            "value": 26843546
+          },
+          {
+            "value": 5440
+          },
+          {
+            "value": 4321997568
+          },
+          {
+            "value": 6755399445287762
+          },
+          {
+            "value": 8589934595
+          },
+          {
+            "value": 3
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 4378015008
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 5
+          },
+          {
+            "value": 1
+          },
+          {
+            "value": 4331044864
+          },
+          {
+            "value": 12
+          },
+          {
+            "value": 4
+          },
+          {
+            "value": 4
+          },
+          {
+            "value": 28703
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 4308170420
+        },
+        "cpsr": {
+          "value": 1610612736
+        },
+        "fp": {
+          "value": 6158731200
+        },
+        "sp": {
+          "value": 6158731008
+        },
+        "esr": {
+          "value": 4060086273,
+          "description": "(Breakpoint) brk 1"
+        },
+        "pc": {
+          "value": 4308170420,
+          "matchesCrashFrame": 1
+        },
+        "far": {
+          "value": 0
+        }
+      },
+      "queue": "com.apple.main-thread",
+      "frames": [
+        {
+          "imageOffset": 30388,
+          "imageIndex": 0
+        },
+        {
+          "imageOffset": 33416,
+          "imageIndex": 0
+        },
+        {
+          "imageOffset": 36460,
+          "imageIndex": 0
+        },
+        {
+          "imageOffset": 35244,
+          "imageIndex": 0
+        },
+        {
+          "imageOffset": 51348,
+          "imageIndex": 0
+        },
+        {
+          "imageOffset": 114616,
+          "symbol": "_dispatch_client_callout",
+          "symbolLocation": 12,
+          "imageIndex": 8
+        },
+        {
+          "imageOffset": 24696,
+          "symbol": "_dispatch_continuation_pop",
+          "symbolLocation": 776,
+          "imageIndex": 8
+        },
+        {
+          "imageOffset": 102496,
+          "symbol": "_dispatch_source_invoke",
+          "symbolLocation": 1804,
+          "imageIndex": 8
+        },
+        {
+          "imageOffset": 68660,
+          "symbol": "_dispatch_main_queue_drain",
+          "symbolLocation": 644,
+          "imageIndex": 8
+        },
+        {
+          "imageOffset": 68000,
+          "symbol": "_dispatch_main_queue_callback_4CF",
+          "symbolLocation": 40,
+          "imageIndex": 8
+        },
+        {
+          "imageOffset": 632716,
+          "symbol": "__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__",
+          "symbolLocation": 12,
+          "imageIndex": 9
+        },
+        {
+          "imageOffset": 629156,
+          "symbol": "__CFRunLoopRun",
+          "symbolLocation": 1896,
+          "imageIndex": 9
+        },
+        {
+          "imageOffset": 607464,
+          "symbol": "_CFRunLoopRunSpecificWithOptions",
+          "symbolLocation": 496,
+          "imageIndex": 9
+        },
+        {
+          "imageOffset": 10668,
+          "symbol": "GSEventRunModal",
+          "symbolLocation": 116,
+          "imageIndex": 10
+        },
+        {
+          "imageOffset": 27043040,
+          "symbol": "UIApplicationMain",
+          "symbolLocation": 124,
+          "imageIndex": 11
+        },
+        {
+          "imageOffset": 25578776,
+          "imageIndex": 11
+        },
+        {
+          "imageOffset": 5476,
+          "imageIndex": 0
+        },
+        {
+          "imageOffset": 66996,
+          "symbol": "start_sim",
+          "symbolLocation": 20,
+          "imageIndex": 1
+        },
+        {
+          "imageOffset": 197224,
+          "symbol": "start",
+          "symbolLocation": 6652,
+          "imageIndex": 7
+        }
+      ]
+    },
+    {
+      "id": 1262693,
+      "frames": [],
+      "threadState": {
+        "x": [
+          {
+            "value": 6159298560
+          },
+          {
+            "value": 4099
+          },
+          {
+            "value": 6158761984
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 409604
+          },
+          {
+            "value": 18446744073709551615
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 0
+        },
+        "cpsr": {
+          "value": 0
+        },
+        "fp": {
+          "value": 0
+        },
+        "sp": {
+          "value": 6159298560
+        },
+        "esr": {
+          "value": 1442840704,
+          "description": "(Syscall)"
+        },
+        "pc": {
+          "value": 4308785752
+        },
+        "far": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": 1262694,
+      "frames": [],
+      "threadState": {
+        "x": [
+          {
+            "value": 6159872000
+          },
+          {
+            "value": 4355
+          },
+          {
+            "value": 6159335424
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 409604
+          },
+          {
+            "value": 18446744073709551615
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 0
+        },
+        "cpsr": {
+          "value": 0
+        },
+        "fp": {
+          "value": 0
+        },
+        "sp": {
+          "value": 6159872000
+        },
+        "esr": {
+          "value": 1442840704,
+          "description": "(Syscall)"
+        },
+        "pc": {
+          "value": 4308785752
+        },
+        "far": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": 1262695,
+      "frames": [],
+      "threadState": {
+        "x": [
+          {
+            "value": 6160445440
+          },
+          {
+            "value": 5635
+          },
+          {
+            "value": 6159908864
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 409604
+          },
+          {
+            "value": 18446744073709551615
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 0
+        },
+        "cpsr": {
+          "value": 0
+        },
+        "fp": {
+          "value": 0
+        },
+        "sp": {
+          "value": 6160445440
+        },
+        "esr": {
+          "value": 1442840704,
+          "description": "(Syscall)"
+        },
+        "pc": {
+          "value": 4308785752
+        },
+        "far": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": 1262696,
+      "frames": [],
+      "threadState": {
+        "x": [
+          {
+            "value": 6161018880
+          },
+          {
+            "value": 8963
+          },
+          {
+            "value": 6160482304
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 409604
+          },
+          {
+            "value": 18446744073709551615
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 0
+        },
+        "cpsr": {
+          "value": 0
+        },
+        "fp": {
+          "value": 0
+        },
+        "sp": {
+          "value": 6161018880
+        },
+        "esr": {
+          "value": 1442840704,
+          "description": "(Syscall)"
+        },
+        "pc": {
+          "value": 4308785752
+        },
+        "far": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": 1262698,
+      "frames": [],
+      "threadState": {
+        "x": [
+          {
+            "value": 6161592320
+          },
+          {
+            "value": 11523
+          },
+          {
+            "value": 6161055744
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 409604
+          },
+          {
+            "value": 18446744073709551615
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 0
+        },
+        "cpsr": {
+          "value": 0
+        },
+        "fp": {
+          "value": 0
+        },
+        "sp": {
+          "value": 6161592320
+        },
+        "esr": {
+          "value": 1442840704,
+          "description": "(Syscall)"
+        },
+        "pc": {
+          "value": 4308785752
+        },
+        "far": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": 1262706,
+      "frames": [],
+      "threadState": {
+        "x": [
+          {
+            "value": 6162165760
+          },
+          {
+            "value": 20995
+          },
+          {
+            "value": 6161629184
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 409604
+          },
+          {
+            "value": 18446744073709551615
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 0
+        },
+        "cpsr": {
+          "value": 0
+        },
+        "fp": {
+          "value": 0
+        },
+        "sp": {
+          "value": 6162165760
+        },
+        "esr": {
+          "value": 1442840704,
+          "description": "(Syscall)"
+        },
+        "pc": {
+          "value": 4308785752
+        },
+        "far": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": 1262707,
+      "frames": [],
+      "threadState": {
+        "x": [
+          {
+            "value": 6162739200
+          },
+          {
+            "value": 20739
+          },
+          {
+            "value": 6162202624
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 409604
+          },
+          {
+            "value": 18446744073709551615
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 0
+        },
+        "cpsr": {
+          "value": 0
+        },
+        "fp": {
+          "value": 0
+        },
+        "sp": {
+          "value": 6162739200
+        },
+        "esr": {
+          "value": 1442840704,
+          "description": "(Syscall)"
+        },
+        "pc": {
+          "value": 4308785752
+        },
+        "far": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": 1262712,
+      "frames": [],
+      "threadState": {
+        "x": [
+          {
+            "value": 6163312640
+          },
+          {
+            "value": 25371
+          },
+          {
+            "value": 6162776064
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 409604
+          },
+          {
+            "value": 18446744073709551615
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 0
+        },
+        "cpsr": {
+          "value": 0
+        },
+        "fp": {
+          "value": 0
+        },
+        "sp": {
+          "value": 6163312640
+        },
+        "esr": {
+          "value": 1442840704,
+          "description": "(Syscall)"
+        },
+        "pc": {
+          "value": 4308785752
+        },
+        "far": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": 1262713,
+      "frames": [],
+      "threadState": {
+        "x": [
+          {
+            "value": 6163886080
+          },
+          {
+            "value": 25603
+          },
+          {
+            "value": 6163349504
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 409604
+          },
+          {
+            "value": 18446744073709551615
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 0
+        },
+        "cpsr": {
+          "value": 0
+        },
+        "fp": {
+          "value": 0
+        },
+        "sp": {
+          "value": 6163886080
+        },
+        "esr": {
+          "value": 1442840704,
+          "description": "(Syscall)"
+        },
+        "pc": {
+          "value": 4308785752
+        },
+        "far": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": 1262714,
+      "frames": [],
+      "threadState": {
+        "x": [
+          {
+            "value": 6164459520
+          },
+          {
+            "value": 25859
+          },
+          {
+            "value": 6163922944
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 409604
+          },
+          {
+            "value": 18446744073709551615
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 0
+        },
+        "cpsr": {
+          "value": 0
+        },
+        "fp": {
+          "value": 0
+        },
+        "sp": {
+          "value": 6164459520
+        },
+        "esr": {
+          "value": 1442840704,
+          "description": "(Syscall)"
+        },
+        "pc": {
+          "value": 4308785752
+        },
+        "far": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": 1262715,
+      "frames": [],
+      "threadState": {
+        "x": [
+          {
+            "value": 6165032960
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 6164496384
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 278532
+          },
+          {
+            "value": 18446744073709551615
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          },
+          {
+            "value": 0
+          }
+        ],
+        "flavor": "ARM_THREAD_STATE64",
+        "lr": {
+          "value": 0
+        },
+        "cpsr": {
+          "value": 0
+        },
+        "fp": {
+          "value": 0
+        },
+        "sp": {
+          "value": 6165032960
+        },
+        "esr": {
+          "value": 0
+        },
+        "pc": {
+          "value": 4308785752
+        },
+        "far": {
+          "value": 0
+        }
+      }
+    }
+  ],
+  "usedImages": [
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4308140032,
+      "CFBundleShortVersionString": "1.4",
+      "CFBundleIdentifier": "com.example.ledger",
+      "size": 147456,
+      "uuid": "d1f7ecce-957e-3435-80ef-cd2961f833d6",
+      "path": "/Users/USER/Library/Developer/CoreSimulator/Devices/00000000-0000-0000-0000-000000000000/data/Containers/Bundle/Application/00000000-0000-0000-0000-000000000000/Ledger.app/Ledger",
+      "name": "Ledger",
+      "CFBundleVersion": "41"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4309090304,
+      "size": 376832,
+      "uuid": "e28b7dfd-1ae5-320e-976b-de2c365b716b",
+      "path": "/Volumes/VOLUME/*/dyld_sim",
+      "name": "dyld_sim"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4308500480,
+      "CFBundleShortVersionString": "1.4",
+      "CFBundleIdentifier": "com.example.ledger.kit",
+      "size": 32768,
+      "uuid": "e07a0f97-c3b1-33c9-b8b6-996cf5ddcb1a",
+      "path": "/Users/USER/Library/Developer/CoreSimulator/Devices/00000000-0000-0000-0000-000000000000/data/Containers/Bundle/Application/00000000-0000-0000-0000-000000000000/Ledger.app/Frameworks/LedgerKit.framework/LedgerKit",
+      "name": "LedgerKit",
+      "CFBundleVersion": "41"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4308598784,
+      "size": 49152,
+      "uuid": "b83b150c-9f10-3955-b24d-847b9c7489a2",
+      "path": "/usr/lib/system/libsystem_platform.dylib",
+      "name": "libsystem_platform.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4309925888,
+      "size": 262144,
+      "uuid": "412d1982-9eaa-39e4-ae9e-5151baff24cc",
+      "path": "/usr/lib/system/libsystem_kernel.dylib",
+      "name": "libsystem_kernel.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4308779008,
+      "size": 65536,
+      "uuid": "e559c00f-7ae7-3f6f-b4f0-76ef0e269e5a",
+      "path": "/usr/lib/system/libsystem_pthread.dylib",
+      "name": "libsystem_pthread.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4311040000,
+      "size": 49152,
+      "uuid": "a44cc9e2-6ff9-35fe-a21f-ee899dd5936b",
+      "path": "/Volumes/VOLUME/*/libobjc-trampolines.dylib",
+      "name": "libobjc-trampolines.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64e.x1",
+      "base": 4311777280,
+      "size": 770048,
+      "uuid": "c9bf62c3-663c-3ad7-8e15-9fd0679cce6d",
+      "path": "/usr/lib/dyld",
+      "name": "dyld"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 8167428096,
+      "size": 281848,
+      "uuid": "23971614-4850-369b-b81e-a5f19c576365",
+      "path": "/Volumes/VOLUME/*/libdispatch.dylib",
+      "name": "libdispatch.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 7517544448,
+      "size": 3598428,
+      "uuid": "ed5dd792-c1ce-33b6-9c4b-da39623ea4b8",
+      "path": "/Volumes/VOLUME/*/CoreFoundation.framework/CoreFoundation",
+      "name": "CoreFoundation"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 9084493824,
+      "size": 31996,
+      "uuid": "39b2cd88-ea39-3d9a-ba91-e09aa4d97172",
+      "path": "/Volumes/VOLUME/*/GraphicsServices.framework/GraphicsServices",
+      "name": "GraphicsServices"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 7578370048,
+      "size": 37951638,
+      "uuid": "3dba4574-5f19-38eb-a4af-071489ac680c",
+      "path": "/Volumes/VOLUME/*/UIKitCore.framework/UIKitCore",
+      "name": "UIKitCore"
+    },
+    {
+      "size": 0,
+      "source": "A",
+      "base": 0,
+      "uuid": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "sharedCache": {
+    "base": 7516192768,
+    "size": 3834265600,
+    "uuid": "2814468a-fbe5-368d-b4e9-3ed0f391188b"
+  },
+  "vmSummary": "ReadOnly portion of Libraries: Total=1.6G resident=0K(0%) swapped_out_or_unallocated=1.6G(100%)\nWritable regions: Total=43.3M written=1570K(4%) resident=1570K(4%) swapped_out=0K(0%) unallocated=41.7M(96%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nAttributeGraph Data               1024K        1 \nCG Raster Data                      96K        3 \nCoreAnimation                      896K       34 \nDyld Private Memory               53.6G       10 \nFoundation                          16K        1 \nGuard                            385.0G        1 \nMalloc                            25.5M       13 \nMalloc Guard Page                 3360K        4 \nOS Alloc Once                       32K        1 \nStack                             13.8M       12 \nStack Guard                       56.2M       12 \nUntagged                            32K        1 \n__AUTH_CONST                        32K        1 \n__DATA                            32.0M      519 \n__DATA_CONST                      80.0M      525 \n__DATA_DIRTY                       139K       14 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       986.2M        9 \n__TEXT                           698.9M      552 \n__TPRO_CONST                       184K        5 \nmapped file                      148.9M        8 \npage table in kernel              1570K        1 \nshared memory                       16K        1 \n===========                     =======  ======= \nTOTAL                            440.6G     1730 \n",
+  "legacyInfo": {
+    "threadTriggered": {
+      "queue": "com.apple.main-thread"
+    }
+  },
+  "logWritingSignature": "0000000000000000000000000000000000000000",
+  "bug_type": "309",
+  "roots_installed": 0,
+  "trmStatus": 1,
+  "voucherInfos": [
+    {
+      "proximateName": "SpringBoard",
+      "thread_id": 1262690
+    }
+  ],
+  "trialInfo": {
+    "rollouts": [],
+    "experiments": []
+  }
+}

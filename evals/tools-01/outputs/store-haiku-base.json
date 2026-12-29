@@ -1,0 +1,62 @@
+[
+  {
+    "bundle": "Trailmark.app/PlugIns/TrailShare.appex",
+    "item": "CFBundleIdentifier",
+    "problem": "Extension bundle ID does not begin with the parent app's bundle ID prefix. App Store Connect rejects the upload because an app extension's ID must be prefixed by the containing app's ID (com.northpine.trailmark.).",
+    "evidence": "Trailmark.app/Info.plist CFBundleIdentifier = com.northpine.trailmark; PlugIns/TrailShare.appex/Info.plist CFBundleIdentifier = com.northpine.trailshare."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSCameraUsageDescription",
+    "problem": "Missing camera purpose string although the app requests camera access for QR scanning. ITMS-90683 rejection on upload, and the app terminates on the first camera permission request.",
+    "evidence": "Main binary links AVCaptureDevice, AVCaptureDeviceInput, AVCaptureSession, AVCaptureMetadataOutput, AVMediaTypeVideo and AVMetadataObjectTypeQRCode, and calls requestAccessForMediaType:completionHandler:. Info.plist has no NSCameraUsageDescription."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSPhotoLibraryAddUsageDescription",
+    "problem": "Missing photo library add-only purpose string although the app saves images to the photo library. ITMS-90683 rejection on upload, and a crash when the save is triggered.",
+    "evidence": "Main binary imports _UIImageWriteToSavedPhotosAlbum. Info.plist has no NSPhotoLibraryAddUsageDescription (only NSCalendarsUsageDescription and NSLocationWhenInUseUsageDescription are present as privacy strings)."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSCalendarsFullAccessUsageDescription",
+    "problem": "The app calls the iOS 17+ full-access calendar request, but only the legacy NSCalendarsUsageDescription is present. The request fails and the app can crash on iOS 17 and later. Upload may also be rejected for the missing purpose string.",
+    "evidence": "Main binary contains the selector requestFullAccessToEventsWithCompletion: and links EKEventStore and EKEvent. Info.plist has NSCalendarsUsageDescription but no NSCalendarsFullAccessUsageDescription (and no NSCalendarsWriteOnlyAccessUsageDescription)."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSBluetoothAlwaysUsageDescription",
+    "problem": "Missing Bluetooth purpose string although the bundled TrailKit framework creates a CBCentralManager for the heart rate monitor. ITMS-90683 rejection on upload, and the app is terminated when Bluetooth is first accessed.",
+    "evidence": "Frameworks/TrailKit.framework/TrailKit links CoreBluetooth and references _OBJC_CLASS_$_CBCentralManager and centralManagerDidUpdateState:; the main binary has the TKHeartRateMonitor class. No Bluetooth usage key is in Trailmark.app/Info.plist."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "BGTaskSchedulerPermittedIdentifiers",
+    "problem": "Background processing task is used but the permitted identifiers array is missing. The app crashes at launch when the task handler is registered, and the task cannot be submitted, because iOS requires every identifier to be listed under this key.",
+    "evidence": "Main binary links BGTaskScheduler and BGProcessingTaskRequest and contains the identifier com.northpine.trailmark.sync. UIBackgroundModes includes processing, but Info.plist has no BGTaskSchedulerPermittedIdentifiers key."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "UIBackgroundModes",
+    "problem": "The audio background mode is declared, but nothing in the build uses an audio session or audio playback or recording. This is likely to be rejected in review under guideline 2.5.4 (unused background modes).",
+    "evidence": "Info.plist UIBackgroundModes contains audio. No AVAudioSession, AVAudioPlayer, AVAudioRecorder or AVAudioEngine symbols or strings appear in the main binary, TrailKit or TrailCharts. The only AVFoundation usage is video capture (AVCaptureSession)."
+  },
+  {
+    "bundle": "Trailmark.app/PlugIns/TrailShare.appex",
+    "item": "NSPrivacyAccessedAPICategoryDiskSpace",
+    "problem": "Privacy manifest omits the disk space required-reason API category, but the extension calls statvfs. This triggers the ITMS-91053 missing-reason rejection.",
+    "evidence": "PlugIns/TrailShare.appex/TrailShare imports _statvfs. PlugIns/TrailShare.appex/PrivacyInfo.xcprivacy declares only NSPrivacyAccessedAPICategoryUserDefaults (1C8F.1)."
+  },
+  {
+    "bundle": "Trailmark.app/Frameworks/TrailKit.framework",
+    "item": "NSPrivacyAccessedAPICategorySystemBootTime",
+    "problem": "Privacy manifest omits the system boot time required-reason API category, but the framework calls mach_absolute_time. The framework's own manifest must declare it, so this triggers ITMS-91053 on upload.",
+    "evidence": "Frameworks/TrailKit.framework/TrailKit imports _mach_absolute_time and _mach_timebase_info. Frameworks/TrailKit.framework/PrivacyInfo.xcprivacy declares only NSPrivacyAccessedAPICategoryFileTimestamp."
+  },
+  {
+    "bundle": "Trailmark.app/Frameworks/TrailKit.framework",
+    "item": "NSPrivacyAccessedAPICategoryFileTimestamp",
+    "problem": "The file timestamp category declares reason CA92.1, which is a UserDefaults reason code and is not valid for file timestamps. Valid file timestamp reasons include C617.1, DDA9.1, 0A2A.1 and 3B52.1. Upload may be rejected for an invalid reason code.",
+    "evidence": "Frameworks/TrailKit.framework/PrivacyInfo.xcprivacy: NSPrivacyAccessedAPICategoryFileTimestamp with NSPrivacyAccessedAPITypeReasons = [CA92.1]. TrailKit imports _NSFileModificationDate and _stat."
+  }
+]

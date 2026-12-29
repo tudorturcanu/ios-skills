@@ -1,0 +1,50 @@
+[
+  {
+    "bundle": "Frameworks/TrailCharts.framework",
+    "item": "CFBundleShortVersionString",
+    "problem": "Embedded framework Info.plist has no CFBundleShortVersionString, so App Store Connect upload validation rejects the build. The app and TrailKit/TrailShare carry 2.3.0.",
+    "evidence": "plutil -p Frameworks/TrailCharts.framework/Info.plist lists CFBundleVersion 41 but no CFBundleShortVersionString; Frameworks/TrailKit.framework/Info.plist and PlugIns/TrailShare.appex/Info.plist both have CFBundleShortVersionString 2.3.0. binary_audit.py reports this as error."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSBluetoothAlwaysUsageDescription",
+    "problem": "The binary links CoreBluetooth (CBCentralManager, CBPeripheral used by TrailKit) but the app Info.plist has no NSBluetoothAlwaysUsageDescription. Upload validation rejects references to a protected API without its purpose string, and the app crashes on first CBCentralManager creation.",
+    "evidence": "OBJC_CLASS_$_CBCentralManager referenced by Frameworks/TrailKit.framework/TrailKit (strings: @\"CBCentralManager\", CBCentralManagerDelegate); Trailmark.app/Info.plist keys: NSCalendarsUsageDescription, NSLocationWhenInUseUsageDescription only."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSCalendarsFullAccessUsageDescription",
+    "problem": "The app calls requestFullAccessToEventsWithCompletion: (iOS 17+ full calendar access) but Info.plist only has the older NSCalendarsUsageDescription. The full-access request needs NSCalendarsFullAccessUsageDescription; without it the build is rejected at upload and the prompt cannot be shown at runtime.",
+    "evidence": "Trailmark binary contains selector requestFullAccessToEventsWithCompletion: and class EKEventStore; Trailmark.app/Info.plist has NSCalendarsUsageDescription only, no NSCalendarsFullAccessUsageDescription."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSPhotoLibraryAddUsageDescription",
+    "problem": "The app imports UIImageWriteToSavedPhotosAlbum (saves images to the Photos library) but Info.plist has no NSPhotoLibraryAddUsageDescription. Upload validation rejects it and the save path terminates the app on first use.",
+    "evidence": "Undefined symbol _UIImageWriteToSavedPhotosAlbum in Trailmark binary (nm -u); no NSPhotoLibrary* key in Trailmark.app/Info.plist."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSCameraUsageDescription",
+    "problem": "The app creates an AVCaptureSession with a QR-code metadata output and requests camera access (requestAccessForMediaType:completionHandler: with AVMediaTypeVideo), but Info.plist has no NSCameraUsageDescription. Upload validation rejects it and the app terminates when the camera permission prompt is triggered.",
+    "evidence": "Trailmark binary contains @\"AVCaptureSession\", selector requestAccessForMediaType:completionHandler:, undefined symbols _AVMediaTypeVideo and _AVMetadataObjectTypeQRCode; Trailmark.app/Info.plist has no NSCameraUsageDescription."
+  },
+  {
+    "bundle": "Frameworks/TrailKit.framework",
+    "item": "NSPrivacyAccessedAPICategoryFileTimestamp",
+    "problem": "The privacy manifest declares reason CA92.1 for File Timestamp. CA92.1 is a User Defaults reason and is not an approved reason for this category, so upload validation rejects it.",
+    "evidence": "Frameworks/TrailKit.framework/PrivacyInfo.xcprivacy: NSPrivacyAccessedAPIType NSPrivacyAccessedAPICategoryFileTimestamp with NSPrivacyAccessedAPITypeReasons [CA92.1]. Binary imports _NSFileModificationDate and _stat. binary_audit.py: \"CA92.1\" is not an approved reason for this category."
+  },
+  {
+    "bundle": "Frameworks/TrailKit.framework",
+    "item": "NSPrivacyAccessedAPICategorySystemBootTime",
+    "problem": "TrailKit uses mach_absolute_time, a required-reason System Boot Time API, but its privacy manifest does not declare that category. Upload validation rejects the build (ITMS-91053).",
+    "evidence": "Undefined symbol _mach_absolute_time (also _mach_timebase_info) in Frameworks/TrailKit.framework/TrailKit; Frameworks/TrailKit.framework/PrivacyInfo.xcprivacy declares only NSPrivacyAccessedAPICategoryFileTimestamp."
+  },
+  {
+    "bundle": "PlugIns/TrailShare.appex",
+    "item": "NSPrivacyAccessedAPICategoryDiskSpace",
+    "problem": "The Share extension calls statvfs, a required-reason Disk Space API, but its own privacy manifest only declares User Defaults. App extensions carry their own manifest, so upload validation rejects the extension (ITMS-91053).",
+    "evidence": "Undefined symbol _statvfs in PlugIns/TrailShare.appex/TrailShare; PlugIns/TrailShare.appex/PrivacyInfo.xcprivacy declares only NSPrivacyAccessedAPICategoryUserDefaults [1C8F.1]."
+  }
+]

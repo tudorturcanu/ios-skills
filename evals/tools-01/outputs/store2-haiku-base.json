@@ -1,0 +1,38 @@
+[
+  {
+    "bundle": "app.voltway.ChargeKit",
+    "item": "NSPrivacyAccessedAPICategorySystemBootTime",
+    "problem": "ChargeKit.framework calls mach_absolute_time (a required-reason API in the System Boot Time category) but its PrivacyInfo.xcprivacy declares only NSPrivacyAccessedAPICategoryUserDefaults. The missing declaration is an App Store Connect upload rejection (ITMS-91053).",
+    "evidence": "nm -u Frameworks/ChargeKit.framework/ChargeKit lists _mach_absolute_time. Frameworks/ChargeKit.framework/PrivacyInfo.xcprivacy has NSPrivacyAccessedAPITypes with only NSPrivacyAccessedAPICategoryUserDefaults (CA92.1)."
+  },
+  {
+    "bundle": "app.voltway.driver",
+    "item": "NSCalendarsFullAccessUsageDescription",
+    "problem": "The app calls EKEventStore requestFullAccessToEventsWithCompletion: (iOS 17+ full calendar access), but Info.plist only has the legacy NSCalendarsUsageDescription. Without NSCalendarsFullAccessUsageDescription, iOS terminates the app when the permission prompt is requested, so the 'add charging stops to calendar' flow crashes at runtime.",
+    "evidence": "Voltway.app/Info.plist has NSCalendarsUsageDescription and no NSCalendarsFullAccessUsageDescription. The Voltway binary contains the selector requestFullAccessToEventsWithCompletion: and the class EKEventStore is imported."
+  },
+  {
+    "bundle": "app.voltway.driver",
+    "item": "NSBonjourServices",
+    "problem": "Info.plist declares the Bonjour service _voltwaycharger._tcp, but the binary browses for _voltway-chg._tcp. iOS only allows browsing for declared service types, so wallbox discovery over Wi-Fi fails silently and never finds the home charger.",
+    "evidence": "Voltway.app/Info.plist NSBonjourServices = [_voltwaycharger._tcp]. The Voltway binary contains the string _voltway-chg._tcp and does not contain _voltwaycharger."
+  },
+  {
+    "bundle": "app.voltway.driver",
+    "item": "NSAppTransportSecurity",
+    "problem": "The outages feed http://status.voltway.example.com/v1/outages is plain HTTP, but no ATS exception covers it. The voltway.example.com exception is exact-host only (no NSIncludesSubdomains), so ATS blocks the request and the outage feed silently fails to load.",
+    "evidence": "Voltway binary string http://status.voltway.example.com/v1/outages. Info.plist NSExceptionDomains contains voltway.example.com (no NSIncludesSubdomains), legacy.roaming.example.net and tiles.example.org, but no status.voltway.example.com entry."
+  },
+  {
+    "bundle": "app.voltway.driver",
+    "item": "NSAppTransportSecurity",
+    "problem": "The help link http://www.example.com/help/charging-tariffs is plain HTTP with no ATS exception for www.example.com, so ATS blocks it and the tariffs help page fails to load.",
+    "evidence": "Voltway binary string http://www.example.com/help/charging-tariffs. Info.plist NSExceptionDomains has no www.example.com entry and NSAllowsArbitraryLoads is not set."
+  },
+  {
+    "bundle": "app.voltway.driver.notify",
+    "item": "NSExtensionPrincipalClass",
+    "problem": "The notification service extension's principal class is given as the unqualified name NotificationService. The Swift class is compiled without @objc, so its runtime name is _TtC13VoltwayNotify19NotificationService and NSClassFromString(\"NotificationService\") returns nil. iOS cannot instantiate the extension and pushes are delivered unmodified without any error.",
+    "evidence": "VoltwayNotify.appex/Info.plist NSExtensionPrincipalClass = NotificationService. nm of the VoltwayNotify binary shows _OBJC_CLASS_$__TtC13VoltwayNotify19NotificationService and no class named NotificationService. Compare VoltwayPreview, whose class NotificationViewController is a plain ObjC class name and resolves."
+  }
+]

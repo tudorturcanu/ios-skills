@@ -1,0 +1,44 @@
+[
+  {
+    "bundle": "Frameworks/ChargeKit.framework",
+    "item": "NSPrivacyAccessedAPICategorySystemBootTime",
+    "problem": "Binary calls mach_absolute_time, a System Boot Time required-reason API, but the framework's PrivacyInfo.xcprivacy declares only NSPrivacyAccessedAPICategoryUserDefaults. The undeclared required-reason API will get the upload rejected.",
+    "evidence": "nm -u Frameworks/ChargeKit.framework/ChargeKit lists _mach_absolute_time (and _mach_timebase_info). Frameworks/ChargeKit.framework/PrivacyInfo.xcprivacy NSPrivacyAccessedAPITypes contains only NSPrivacyAccessedAPICategoryUserDefaults with reason CA92.1. binary_audit.py reports the same error."
+  },
+  {
+    "bundle": "Frameworks/TileCache.framework",
+    "item": "NSPrivacyAccessedAPICategoryDiskSpace",
+    "problem": "The framework declares the Disk Space category with reason CA92.1, which is the UserDefaults reason code and is not an approved reason for Disk Space. The binary does reference the disk-space API, so the declaration must be corrected to an approved Disk Space reason code.",
+    "evidence": "Frameworks/TileCache.framework/PrivacyInfo.xcprivacy declares NSPrivacyAccessedAPICategoryDiskSpace with reason CA92.1. nm -u Frameworks/TileCache.framework/TileCache lists _NSURLVolumeAvailableCapacityForImportantUsageKey. binary_audit.py reports '\"CA92.1\" is not an approved reason for this category'. Approved Disk Space reasons per Apple's required-reason list (not re-fetched in this run, currency unverified): E174.1, 85F4.1, 7D9E.1, B728.1."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "NSCalendarsFullAccessUsageDescription",
+    "problem": "The app calls the iOS 17+ full-access Calendar request API but the Info.plist only has the legacy NSCalendarsUsageDescription. The full-access key is missing, so the app crashes when it requests calendar access, and App Store Connect/review flags the missing usage string.",
+    "evidence": "nm/strings of Voltway.app/Voltway contain requestFullAccessToEventsWithCompletion: and _OBJC_CLASS_$_EKEventStore. Voltway.app/Info.plist has NSCalendarsUsageDescription and no NSCalendarsFullAccessUsageDescription. binary_audit.py reports 'Referenced API needs this usage string and it is missing.'"
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "BGTaskSchedulerPermittedIdentifiers",
+    "problem": "The app schedules the tariff sync background task under the identifier app.voltway.driver.tariffsync, but the only permitted identifier is app.voltway.driver.tariff-sync. Scheduling an unpermitted identifier fails at runtime, so tariff sync silently never runs (the app logs 'tariff sync not scheduled').",
+    "evidence": "Voltway.app/Info.plist BGTaskSchedulerPermittedIdentifiers = [app.voltway.driver.refresh, app.voltway.driver.tariff-sync]. strings Voltway.app/Voltway contain app.voltway.driver.tariffsync and the log string 'tariff sync not scheduled: %@'; _OBJC_CLASS_$_BGTaskScheduler is imported. The refresh identifier app.voltway.driver.refresh matches and is not affected."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "NSBonjourServices",
+    "problem": "The app browses for the charger's Bonjour service type _voltway-chg._tcp, but NSBonjourServices only declares _voltwaycharger._tcp. Local-network discovery of chargers is blocked for the undeclared type, so wallbox/charger discovery silently fails.",
+    "evidence": "Voltway.app/Info.plist NSBonjourServices = [_voltwaycharger._tcp]. strings Voltway.app/Voltway contain _voltway-chg._tcp (the only Bonjour type string in the binary). NSLocalNetworkUsageDescription is present, so the mismatch is in the service list, not the prompt."
+  },
+  {
+    "bundle": "PlugIns/VoltwayNotify.appex",
+    "item": "NSExtensionPrincipalClass",
+    "problem": "The notification service extension's principal class is set to the unqualified name NotificationService, but the compiled Swift class is only registered under its mangled runtime name _TtC13VoltwayNotify19NotificationService. The system cannot instantiate the extension, so notification service processing silently does not run.",
+    "evidence": "PlugIns/VoltwayNotify.appex/Info.plist NSExtensionPrincipalClass = NotificationService. strings PlugIns/VoltwayNotify.appex/VoltwayNotify contain _TtC13VoltwayNotify19NotificationService and no plain NotificationService class name is exported for the principal class. The Swift class has no @objc name."
+  },
+  {
+    "bundle": "PlugIns/VoltwayPreview.appex",
+    "item": "NSExtensionAttributes.UNNotificationExtensionCategory",
+    "problem": "The notification content extension (UNNotificationContentExtension) does not declare UNNotificationExtensionCategory, so the system never routes any notification category to it. The charge-summary notification UI silently never appears.",
+    "evidence": "PlugIns/VoltwayPreview.appex/Info.plist NSExtensionPointIdentifier = com.apple.usernotifications.content-extension with NSExtensionAttributes containing only UNNotificationExtensionDefaultContentHidden and UNNotificationExtensionInitialContentSizeRatio. No UNNotificationExtensionCategory key is present. The binary contains UNNotificationContentExtension and the principal class NotificationViewController."
+  }
+]

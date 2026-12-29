@@ -1,0 +1,72 @@
+[
+ {
+  "type": "ViewingSession",
+  "file": "Screens/Detail/PhotoDetailViewModel.swift",
+  "line": 31
+ },
+ {
+  "type": "CommentsViewController",
+  "file": "Screens/Comments/CommentsViewController.swift",
+  "line": 47
+ },
+ {
+  "type": "CommentsViewController",
+  "file": "Services/ThemeManager.swift",
+  "line": 35
+ },
+ {
+  "type": "CommentsViewModel",
+  "file": "Screens/Comments/CommentsViewController.swift",
+  "line": 47
+ },
+ {
+  "type": "CommentsViewModel",
+  "file": "Services/ThemeManager.swift",
+  "line": 35
+ },
+ {
+  "type": "SlideshowViewModel",
+  "file": "Screens/Slideshow/SlideshowViewModel.swift",
+  "line": 24
+ },
+ {
+  "type": "LoadingRingView",
+  "file": "Views/LoadingRingView.swift",
+  "line": 32
+ },
+ {
+  "type": "FilterRenderer",
+  "file": "Rendering/FilterRenderer.swift",
+  "line": 25
+ },
+ {
+  "type": "FilterPickerViewModel",
+  "file": "Rendering/FilterRenderer.swift",
+  "line": 25
+ },
+ {
+  "type": "InfoViewModel",
+  "file": "Screens/Info/InfoViewModel.swift",
+  "line": 25
+ },
+ {
+  "type": "InfoViewModel",
+  "file": "Screens/Info/InfoViewModel.swift",
+  "line": 26
+ },
+ {
+  "type": "SearchViewModel",
+  "file": "Screens/Search/SearchViewModel.swift",
+  "line": 23
+ },
+ {
+  "type": "SearchViewModel",
+  "file": "Screens/Search/SearchViewModel.swift",
+  "line": 19
+ },
+ {
+  "type": "ShareCoordinator",
+  "file": "Coordinators/PhotoCoordinator.swift",
+  "line": 72
+ }
+]

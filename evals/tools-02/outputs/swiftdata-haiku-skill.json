@@ -1,0 +1,14 @@
+{
+  "s01": {"opens": true, "lost": ["Workout.notes", "BodyMeasurement.takenAt", "BodyMeasurement.weightKg", "BodyMeasurement.waistCm"], "rows_lost": ["BodyMeasurement"]},
+  "s02": {"opens": true, "lost": [], "rows_lost": []},
+  "s03": {"opens": true, "lost": ["Expense.amount"], "rows_lost": []},
+  "s04": {"opens": false, "lost": [], "rows_lost": []},
+  "s05": {"opens": true, "lost": [], "rows_lost": []},
+  "s06": {"opens": true, "lost": ["Attachment.byteCount", "Tag.name", "Tag.colorHex", "Note.tags", "Tag.notes"], "rows_lost": ["Tag"]},
+  "s07": {"opens": true, "lost": [], "rows_lost": []},
+  "s08": {"opens": false, "lost": [], "rows_lost": []},
+  "s09": {"opens": true, "lost": ["Member.email", "Member.displayName", "Member.tier", "Member.joinedAt"], "rows_lost": ["Member"]},
+  "s10": {"opens": false, "lost": [], "rows_lost": []},
+  "s11": {"opens": true, "lost": [], "rows_lost": []},
+  "s12": {"opens": true, "lost": ["Track.playlists", "Playlist.tracks"], "rows_lost": []}
+}

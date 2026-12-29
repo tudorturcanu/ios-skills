@@ -1,0 +1,74 @@
+[
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSCameraUsageDescription",
+    "problem": "Missing purpose string although the app uses the camera to scan QR markers. The app is terminated when it requests camera access.",
+    "evidence": "Trailmark scanMarker calls +[AVCaptureDevice requestAccessForMediaType:AVMediaTypeVideo] and configureCamera starts an AVCaptureSession; the key is not in Info.plist."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSPhotoLibraryAddUsageDescription",
+    "problem": "Missing purpose string although the app saves an image to the photo library. The app is terminated on 'Save chart'.",
+    "evidence": "Trailmark saveChart calls _UIImageWriteToSavedPhotosAlbum; the key is not in Info.plist."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSCalendarsFullAccessUsageDescription",
+    "problem": "Missing full-access calendar purpose string. Only the legacy NSCalendarsUsageDescription is present, which does not cover the iOS 17 full-access request, so adding a hike to the calendar cannot work.",
+    "evidence": "Trailmark addToCalendar calls -[EKEventStore requestFullAccessToEventsWithCompletion:]; MinimumOSVersion is 17.0; Info.plist has only NSCalendarsUsageDescription."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "NSBluetoothAlwaysUsageDescription",
+    "problem": "Missing Bluetooth purpose string. The app is terminated when pairing the heart rate sensor.",
+    "evidence": "TrailKit -[TKHeartRateMonitor startScanning] creates a CBCentralManager (called from Trailmark pairSensor); TrailKit links CoreBluetooth; the key is not in the app's Info.plist."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "BGTaskSchedulerPermittedIdentifiers",
+    "problem": "Missing although UIBackgroundModes contains 'processing' and the app registers and submits a background task. App Store Connect rejects the upload, and the task cannot be registered or scheduled at runtime.",
+    "evidence": "Trailmark calls -[BGTaskScheduler registerForTaskWithIdentifier:...] and submits a BGProcessingTaskRequest with 'com.northpine.trailmark.sync'; UIBackgroundModes includes 'processing'; the key is not in Info.plist."
+  },
+  {
+    "bundle": "Trailmark.app",
+    "item": "UIBackgroundModes",
+    "problem": "Declares the 'audio' background mode with no audio playback or recording feature. Rejected in App Review (guideline 2.5.4).",
+    "evidence": "UIBackgroundModes = [location, processing, audio]; none of the four executables references AVAudioSession, AVAudioPlayer, AVPlayer, speech synthesis or any other audio API (AVFoundation is used only for camera capture)."
+  },
+  {
+    "bundle": "Trailmark.app/Frameworks/TrailKit.framework",
+    "item": "NSPrivacyAccessedAPICategoryFileTimestamp",
+    "problem": "Declared with reason CA92.1, which is a UserDefaults reason and not valid for file timestamp APIs (valid: DDA9.1, C617.1, 3B52.1, 0A2A.1). App Store Connect rejects invalid reasons.",
+    "evidence": "TrailKit PrivacyInfo.xcprivacy lists FileTimestamp with [CA92.1]; the binary uses NSFileModificationDate (lastModifiedForTrack:) and stat (sizeOfTrack:)."
+  },
+  {
+    "bundle": "Trailmark.app/Frameworks/TrailKit.framework",
+    "item": "NSPrivacyAccessedAPICategorySystemBootTime",
+    "problem": "Required-reason API used but the category is not declared in the framework's privacy manifest.",
+    "evidence": "TrailKit imports _mach_absolute_time (TKStopwatch begin/elapsed); its PrivacyInfo.xcprivacy declares only FileTimestamp."
+  },
+  {
+    "bundle": "Trailmark.app/PlugIns/TrailShare.appex",
+    "item": "NSPrivacyAccessedAPICategoryDiskSpace",
+    "problem": "Required-reason API used but the category is not declared in the extension's privacy manifest. The app's own declaration does not cover the extension.",
+    "evidence": "TrailShare imports _statvfs (hasRoomForImport); its PrivacyInfo.xcprivacy declares only UserDefaults."
+  },
+  {
+    "bundle": "Trailmark.app/PlugIns/TrailShare.appex",
+    "item": "CFBundleIdentifier",
+    "problem": "Extension bundle identifier is not prefixed with the containing app's identifier. The upload is rejected.",
+    "evidence": "Extension is 'com.northpine.trailshare'; the app is 'com.northpine.trailmark', so it must start with 'com.northpine.trailmark.'."
+  },
+  {
+    "bundle": "Trailmark.app/PlugIns/TrailShare.appex",
+    "item": "NSExtensionActivationRule",
+    "problem": "Activation rule is TRUEPREDICATE, which is not allowed in a submitted app and is rejected in App Review.",
+    "evidence": "TrailShare Info.plist: NSExtension > NSExtensionAttributes > NSExtensionActivationRule = 'TRUEPREDICATE'."
+  },
+  {
+    "bundle": "Trailmark.app/Frameworks/TrailCharts.framework",
+    "item": "CFBundleShortVersionString",
+    "problem": "Embedded framework is missing CFBundleShortVersionString. App Store Connect rejects the upload.",
+    "evidence": "TrailCharts Info.plist has CFBundleVersion 41 but no CFBundleShortVersionString; the app, TrailKit and TrailShare all have 2.3.0."
+  }
+]

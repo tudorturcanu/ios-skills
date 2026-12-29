@@ -1,0 +1,12 @@
+[
+  {"type": "CommentsViewController", "file": "Screens/Comments/CommentsViewController.swift", "line": 46},
+  {"type": "CommentsViewModel", "file": "Screens/Comments/CommentsViewController.swift", "line": 46},
+  {"type": "LoadingRingView", "file": "Views/LoadingRingView.swift", "line": 31},
+  {"type": "FilterPickerViewModel", "file": "Screens/Filters/FilterPickerViewModel.swift", "line": 17},
+  {"type": "FilterRenderer", "file": "Screens/Filters/FilterPickerViewModel.swift", "line": 17},
+  {"type": "InfoViewModel", "file": "Screens/Info/InfoViewModel.swift", "line": 24},
+  {"type": "ShareCoordinator", "file": "Coordinators/PhotoCoordinator.swift", "line": 70},
+  {"type": "SearchViewModel", "file": "Screens/Search/SearchViewModel.swift", "line": 22},
+  {"type": "SlideshowViewModel", "file": "Screens/Slideshow/SlideshowViewModel.swift", "line": 22},
+  {"type": "ViewingSession", "file": "Services/UsageRecorder.swift", "line": 24}
+]

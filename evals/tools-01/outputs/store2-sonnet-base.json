@@ -1,0 +1,74 @@
+[
+  {
+    "bundle": "Voltway.app",
+    "item": "CFBundleURLSchemes",
+    "problem": "URL scheme 'voltway_return' contains an underscore, which is not a legal URL scheme character; App Store Connect rejects the upload (ITMS-90158). The TWINT return URL in code must be changed with it.",
+    "evidence": "CFBundleURLTypes[1].CFBundleURLSchemes = ['voltway_return']; main binary string '&return=voltway_return://twint-result'."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "UIBackgroundModes",
+    "problem": "'location' is missing, but drive mode enables background location updates; setting allowsBackgroundLocationUpdates without the mode raises an exception and crashes.",
+    "evidence": "UIBackgroundModes = fetch, processing, bluetooth-central; main binary calls setAllowsBackgroundLocationUpdates: with 1 at 0x100005944, then startUpdatingLocation."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "NSCalendarsFullAccessUsageDescription",
+    "problem": "Missing. On iOS 17+ the app requests full calendar access, which needs this key; the legacy NSCalendarsUsageDescription only covers older systems, so the request fails.",
+    "evidence": "Main binary calls requestFullAccessToEventsWithCompletion: (0x1000066ec) behind an availability check; Info.plist has only NSCalendarsUsageDescription."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "NSBonjourServices",
+    "problem": "The declared service type does not match the one browsed, so local network discovery of the wallbox is blocked and returns nothing.",
+    "evidence": "NSBonjourServices = ['_voltwaycharger._tcp']; main binary creates an NWBrowser for '_voltway-chg._tcp'."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "BGTaskSchedulerPermittedIdentifiers",
+    "problem": "The tariff sync task identifier used in code is not permitted (hyphen mismatch), so registering and scheduling it fails.",
+    "evidence": "Plist lists 'app.voltway.driver.tariff-sync'; main binary passes 'app.voltway.driver.tariffsync' to registerForTaskWithIdentifier: (0x100004374) and submits it."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "NSSupportsLiveActivities",
+    "problem": "Missing from the app's Info.plist, so Activity.request always throws and the Live Activity never appears.",
+    "evidence": "Main binary imports ActivityKit Activity.request (logs 'live activity failed: %@'); the widget extension uses ActivityViewContext; the key is absent."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "LSApplicationQueriesSchemes",
+    "problem": "'twint' is not listed, so canOpenURL always returns false and TWINT payment is never offered even when the app is installed.",
+    "evidence": "LSApplicationQueriesSchemes = comgooglemaps, waze; main binary calls canOpenURL: (0x100007428) on 'twint://pay?...' and logs 'TWINT is not installed, offering card payment'."
+  },
+  {
+    "bundle": "Voltway.app",
+    "item": "NSAppTransportSecurity",
+    "problem": "The voltway.example.com exception does not include subdomains, so the HTTP outages feed on status.voltway.example.com is blocked by ATS.",
+    "evidence": "NSExceptionDomains['voltway.example.com'] has NSExceptionAllowsInsecureHTTPLoads but no NSIncludesSubdomains; main binary fetches 'http://status.voltway.example.com/v1/outages' with NSURLSession."
+  },
+  {
+    "bundle": "Voltway.app/PlugIns/VoltwayNotify.appex",
+    "item": "NSExtensionPrincipalClass",
+    "problem": "The value lacks the module prefix and the class has no matching Objective-C name, so the system cannot instantiate the service extension and notifications are delivered unmodified.",
+    "evidence": "NSExtensionPrincipalClass = 'NotificationService'; the binary's only class is _TtC13VoltwayNotify19NotificationService (needs 'VoltwayNotify.NotificationService')."
+  },
+  {
+    "bundle": "Voltway.app/PlugIns/VoltwayPreview.appex",
+    "item": "UNNotificationExtensionCategory",
+    "problem": "Required key is missing from NSExtensionAttributes, so the content extension is not associated with any notification category and is never shown.",
+    "evidence": "NSExtensionAttributes has only UNNotificationExtensionDefaultContentHidden and UNNotificationExtensionInitialContentSizeRatio; the app registers category 'CHARGE_COMPLETE'."
+  },
+  {
+    "bundle": "Voltway.app/Frameworks/ChargeKit.framework",
+    "item": "NSPrivacyAccessedAPICategorySystemBootTime",
+    "problem": "The framework uses a system boot time required-reason API but its privacy manifest does not declare the category; App Store Connect rejects this (ITMS-91053).",
+    "evidence": "ChargeKit imports _mach_absolute_time and _mach_timebase_info (VWSessionClock); PrivacyInfo.xcprivacy declares only UserDefaults."
+  },
+  {
+    "bundle": "Voltway.app/Frameworks/TileCache.framework",
+    "item": "NSPrivacyAccessedAPICategoryDiskSpace",
+    "problem": "The declared reason code CA92.1 is a UserDefaults reason and is invalid for disk space, so the upload is rejected for an invalid reason declaration.",
+    "evidence": "PrivacyInfo.xcprivacy: DiskSpace reasons = ['CA92.1']; TileCache imports _NSURLVolumeAvailableCapacityForImportantUsageKey."
+  }
+]

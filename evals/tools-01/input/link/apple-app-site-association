@@ -1,0 +1,227 @@
+{
+  "applinks": {
+    "defaults": {
+      "caseSensitive": false
+    },
+    "substitutionVariables": {
+      "market": [
+        "de",
+        "fr",
+        "es",
+        "it"
+      ],
+      "category": [
+        "shoes",
+        "bags",
+        "outerwear",
+        "kids*"
+      ],
+      "locale": [
+        "en-US",
+        "de-DE",
+        "fr-CH"
+      ]
+    },
+    "details": [
+      {
+        "appIDs": [
+          "K7T4Q2M9XA.com.example.market.seller"
+        ],
+        "defaults": {
+          "caseSensitive": true
+        },
+        "components": [
+          {
+            "/": "/sell/help/*",
+            "exclude": true,
+            "comment": "Seller help stays on the web"
+          },
+          {
+            "/": "/sell/*",
+            "comment": "Selling flow"
+          },
+          {
+            "/": "/Dashboard*",
+            "comment": "Seller dashboard"
+          },
+          {
+            "/": "/Seller-Hub/*",
+            "caseSensitive": false,
+            "comment": "Seller hub"
+          },
+          {
+            "/": "/orders/*",
+            "?": {
+              "role": "seller"
+            },
+            "comment": "Orders, seller view"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "K7T4Q2M9XA.com.example.market"
+        ],
+        "components": [
+          {
+            "/": "/product/*",
+            "?": {
+              "preview": "?*"
+            },
+            "exclude": true,
+            "comment": "Editorial previews"
+          },
+          {
+            "/": "/product/*",
+            "#": "reviews",
+            "exclude": true,
+            "comment": "Reviews are web only"
+          },
+          {
+            "/": "/product/*",
+            "comment": "Product pages"
+          },
+          {
+            "/": "/p/$(digit)$(digit)$(digit)$(digit)",
+            "comment": "Short product links"
+          },
+          {
+            "/": "/$(market)/category/$(category)",
+            "comment": "Localized category pages"
+          },
+          {
+            "/": "/orders/*",
+            "comment": "Order tracking"
+          },
+          {
+            "/": "/search",
+            "?": {
+              "q": "*"
+            },
+            "comment": "Search results"
+          },
+          {
+            "/": "/deals/*",
+            "comment": "Deals"
+          },
+          {
+            "/": "/deals/staff/*",
+            "exclude": true,
+            "comment": "Staff pricing"
+          },
+          {
+            "/": "/cart",
+            "?": {
+              "coupon": "SAVE??"
+            },
+            "caseSensitive": true,
+            "comment": "Coupon links"
+          },
+          {
+            "/": "/gift%20cards/*",
+            "comment": "Gift cards"
+          },
+          {
+            "/": "/brands/caf%C3%A9-lumi%C3%A8re",
+            "comment": "Partner brand"
+          },
+          {
+            "/": "/brands/m%C3%BCller/*",
+            "comment": "Partner brand"
+          },
+          {
+            "/": "/collections/été/*",
+            "comment": "Summer collection"
+          },
+          {
+            "/": "/landing",
+            "?": {
+              "campaign": "summer%20sale"
+            },
+            "comment": "Campaign landing page"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "K7T4Q2M9XA.com.example.helpdesk"
+        ],
+        "components": [
+          {
+            "/": "/help/articles/legacy*",
+            "exclude": true,
+            "comment": "Old knowledge base"
+          },
+          {
+            "/": "/help/articles/??????",
+            "comment": "Knowledge base article"
+          },
+          {
+            "/": "/help/*",
+            "?": {
+              "articleNumber": "????"
+            },
+            "comment": "Numbered articles"
+          },
+          {
+            "/": "/$(locale)/support/*",
+            "comment": "Localized support"
+          },
+          {
+            "/": "/contact",
+            "#": "chat",
+            "comment": "Live chat"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "P3R8W5N1ZD.com.example.events"
+        ],
+        "defaults": {
+          "caseSensitive": true
+        },
+        "components": [
+          {
+            "/": "/events/$(lang)-$(region)/*",
+            "comment": "Localized event pages"
+          },
+          {
+            "/": "/events/featured",
+            "caseSensitive": false,
+            "comment": "Featured events"
+          },
+          {
+            "/": "/tickets/*",
+            "?": {
+              "id": "?*",
+              "ref": "partner*"
+            },
+            "comment": "Partner ticket links"
+          },
+          {
+            "/": "/checkin",
+            "#": "?*",
+            "comment": "Check-in codes"
+          },
+          {
+            "/": "/orders/tickets/*",
+            "comment": "Ticket orders"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "K7T4Q2M9XA.com.example.market",
+      "K7T4Q2M9XA.com.example.market.seller",
+      "K7T4Q2M9XA.com.example.helpdesk"
+    ]
+  },
+  "appclips": {
+    "apps": [
+      "K7T4Q2M9XA.com.example.market.Clip"
+    ]
+  }
+}
